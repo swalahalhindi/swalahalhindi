@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صلاح الدين الهندي | مقالات، مراجعات كتب، سير، دراسات ومشاركات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-red: #bb1919;       /* BBC-style rich crimson */
+      --brand-red-dark: #8f1111;
+      --brand-purple: #4c1d72;
+      --brand-teal: #0f766e;
+      --brand-gold: #b45309;
+      --brand-blue: #1d4ed8;
+      --brand-green: #15803d;
+      --bg-page: #f6f6f6;
+      --bg-card: #ffffff;
+      --text-main: #141414;
+      --text-muted: #555555;
+      --border-light: #e2e2e2;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===== TOP HEADER (BBC عربي MODEL) ===== */
+    .top-brand-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 16px;
+    }
+
+    .top-brand-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--brand-red);
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #111;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-tagline {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Global Search at Top */
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #f2f2f2;
+      border: 1px solid #d9d9d9;
+      border-radius: 999px;
+      padding: 4px 12px;
+      width: 100%;
+      max-width: 300px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .search-box:focus-within {
+      background: #fff;
+      border-color: var(--brand-red);
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      padding: 4px 6px;
+    }
+
+    .search-box button {
+      border: none;
+      background: var(--brand-red);
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ===== PRIMARY RED BAR (BBC NEWS STYLE) ===== */
+    .news-red-bar {
+      background: var(--brand-red);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 0 12px;
+      scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 12px 14px;
+      white-space: nowrap;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--brand-red-dark);
+    }
+
+    .nav-btn.active {
+      background: var(--brand-red-dark);
+      border-bottom-color: #ffffff;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+      max-width: 1120px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--brand-red);
+      display: inline-block;
+    }
+
+    /* ===== HERO FEATURE CARD (HOME) ===== */
+    .hero-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      cursor: pointer;
+      border-right: 5px solid var(--brand-red);
+      transition: transform 0.2s;
+    }
+
+    .hero-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      max-height: 360px;
+      object-fit: cover;
+      background: #e5e5e5;
+    }
+
+    .hero-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* ===== BADGES (COLOR-CODED DEPARTMENTS) ===== */
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 4px;
+      color: #fff;
+      width: fit-content;
+    }
+
+    .badge-maqalat { background: var(--brand-blue); }
+    .badge-books { background: var(--brand-purple); }
+    .badge-seerah { background: var(--brand-red); }
+    .badge-studies { background: var(--brand-teal); }
+    .badge-quotes { background: var(--brand-gold); }
+    .badge-musharakat { background: var(--brand-green); }
+
+    /* ===== POSTS GRID & CARDS ===== */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .post-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid #ececec;
+    }
+
+    .post-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .post-card-img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      background: #eaeaea;
+      cursor: pointer;
+    }
+
+    .post-card-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .post-card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #141414;
+      cursor: pointer;
+      line-height: 1.45;
+    }
+
+    .post-card-title:hover {
+      color: var(--brand-red);
+    }
+
+    .post-card-excerpt {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .post-meta-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .post-date {
+      font-size: 0.78rem;
+      color: #666666;
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .action-btn {
+      border: 1px solid #dcdcdc;
+      background: #fafafa;
+      color: #333;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .action-btn:hover {
+      background: #f0f0f0;
+      border-color: #bbb;
+    }
+
+    /* ===== FULL POST READER VIEW ===== */
+    .reader-view {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .back-btn {
+      background: #f2f2f2;
+      border: 1px solid #dcdcdc;
+      color: #222;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .reader-img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 14px 0;
+    }
+
+    .reader-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.4;
+      margin: 8px 0;
+    }
+
+    .reader-content {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: 1.24rem;
+      line-height: 2;
+      color: #1f1f1f;
+      margin-top: 16px;
+    }
+
+    .reader-content h3 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.15rem;
+      color: var(--brand-red);
+      margin: 22px 0 8px;
+      border-right: 4px solid var(--brand-red);
+      padding-right: 10px;
+    }
+
+    .reader-content p {
+      margin-bottom: 14px;
+    }
+
+    .reader-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+
+    /* ===== COMMENTS BOX (EXCLUSIVE TO مقالات) ===== */
+    .comments-section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 2px solid #ececec;
+    }
+
+    .comments-section h4 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: var(--brand-blue);
+    }
+
+    .comment-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .comment-form input,
+    .comment-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d4d4d4;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .comment-form button {
+      width: fit-content;
+      background: var(--brand-blue);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 18px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .comment-item {
+      background: #f8f9fb;
+      border: 1px solid #e6e8ec;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+
+    .comment-author {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #222;
+    }
+
+    .comment-date {
+      font-size: 0.75rem;
+      color: #777;
+      margin-right: 6px;
+    }
+
+    /* ===== CONTACT SECTION (تواصل معي) ===== */
+    .contact-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      border-top: 4px solid var(--brand-red);
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 22px 0;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.95rem;
+      direction: ltr;
+    }
+
+    .btn-whatsapp { background: #16a34a; }
+    .btn-instagram { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+
+    /* ===== TOAST NOTIFICATION ===== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #1a1a1a;
+      color: #d4d4d4;
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.85rem;
+      margin-top: 40px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+      .search-box {
+        max-width: 100%;
+      }
+      .reader-view {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER (BBC عربي MODEL) -->
+  <header class="top-brand-bar">
+    <div class="top-brand-inner">
+      <div class="brand-identity" onclick="showSection('home')">
+        <img src="imeges/profile.jpeg" alt="صلاح الدين الهندي" class="brand-avatar" onerror="this.style.display='none'">
+        <div class="brand-title-wrap">
+          <span class="brand-name">صلاح الدين الهندي</span>
+          <span class="brand-tagline">مقالات • مراجعات كتب • سير • دراسات • أقوال الأئمة • مشاركات</span>
+        </div>
+      </div>
+
+      <!-- GLOBAL SEARCH -->
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن مقال أو موضوع..." oninput="handleSearch()" />
+        <button type="button" onclick="handleSearch()">بحث</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- RED NAVIGATION BAR -->
+  <nav class="news-red-bar">
+    <div class="nav-inner" id="navBar">
+      <button class="nav-btn active" data-section="home" onclick="showSection('home')">الرئيسية</button>
+      <button class="nav-btn" data-section="maqalat" onclick="showSection('maqalat')">مقالات</button>
+      <button class="nav-btn" data-section="books" onclick="showSection('books')">مراجعات الكتب</button>
+      <button class="nav-btn" data-section="seerah" onclick="showSection('seerah')">تراجم / سير</button>
+      <button class="nav-btn" data-section="studies" onclick="showSection('studies')">دراسات وفوائد</button>
+      <button class="nav-btn" data-section="quotes" onclick="showSection('quotes')">أقوال الأئمة</button>
+      <button class="nav-btn" data-section="musharakat" onclick="showSection('musharakat')">مشاركات</button>
+      <button class="nav-btn" data-section="contact" onclick="showSection('contact')">تواصل معي</button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="container" id="mainContainer"></main>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast">تم النسخ بنجاح</div>
+
+  <!-- FOOTER -->
+  <footer>
+    جميع الحقوق محفوظة © 2026 — <strong>صلاح الدين الهندي</strong>
+  </footer>
+
+  <script>
+    // ===== SITE DATA (POSTS — FULL UNABRIDGED TEXTS) =====
+    const posts = [
+      {
+        id: 'arabic-day',
+        category: 'maqalat',
+        categoryLabel: 'مقالات',
+        badgeClass: 'badge-maqalat',
+        title: 'اليوم العالمي للغة العربية',
+        date: '17 ديسمبر 2026',
+        image: 'imeges/arabic day.jpg',
+        excerpt: 'اللغة العربية تُسمّى لغة الضاد، لأن حرف الضاد مختصٌّ بها، ويشقّ على غير العرب نطقه. قال الله عز وجل في القرآن المجيد: ﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾...',
+        content: `
+          <p>اللغة العربية تُسمّى لغة الضاد، لأن حرف الضاد مختصٌّ بها، ويشقّ على غير العرب نطقه. قال الله عز وجل في القرآن المجيد: ﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾. إن الله سبحانه وتعالى جعل لغة القرآن ولغة رسوله صلى الله عليه وسلم اللغةَ العربيةَ، وهذا يشير إلى أهميتها.</p>
+
+          <p>ويزعم بعض المخالفين أن خطبة الجمعة لا يُشترط أن تكون عربية، ولكن قال رسول الله صلى الله عليه وسلم: "صلُّوا كما رأيتموني أصلي"، وقد كان يخطب الجمعة بالعربية، فتكون الخطبة بالعربية سنةً متّبعة. وبذلك يظهر أن هؤلاء المخالفين لا يعتنون باللغة العربية، وهذا هو سببه.</p>
+
+          <p>والسنيين في كيرالا مهتمون باللغة العربية. وقد اجتهد العلماء المليباريون في نشرها عن طريق تأليفاتهم وتصنيف الأذكار وغير ذلك. ومنهم العلماء المخدوميون، وخصوصًا الشيخ زين الدين المخدوم الصغير، الذي صنّف فتح المعين باللغة العربية.</p>
+
+          <p>كيف صنّف هذا؟ إنّ زين الدين المخدوم مليباريّ، فلو صنّفه بلغة أمه لكان هذا الكتاب خاصًّا بأهل كيرالا، ولكنه أراد أن يصنّفه بالعربية ليتعلمه ويقرأه طلاب العالم، وخصوصًا العالم العربي. إذا جئتَ إلى مصر، وخصوصًا جامعة الأزهر الشريف، ونظرتَ في مكتبتها، تجد كتاب فتح المعين، وهذا مما يدل على مكانة علماء مليبار.</p>
+
+          <p>ويُذكَر في هذا العصر العالم الجليل سلطان العلماء مفتي الديار الهندية الشيخ أبو بكر أحمد المليباري، الذي نشر اللغة العربية بتأليفه، ومنها "زينة القاري" شرح صحيح البخاري. وهو الذي أسّس مركز الثقافة السنية في كاليكوت بكيرالا. ويهتم المركز بنشر اللغة العربية عن طريق التعليم وبيان أهميتها، وينظّم البرامج في اليوم العالمي للغة العربية.</p>
+        `
+      },
+      {
+        id: 'imam-bukhari',
+        category: 'seerah',
+        categoryLabel: 'تراجم / سير',
+        badgeClass: 'badge-seerah',
+        title: 'تاريخ الإمام البخاري (ر)',
+        date: '17 ديسمبر 2026',
+        image: 'imeges/bukhari.jpg',
+        excerpt: 'ترجمة كاملة ومفصلة لإمام المحدثين محمد بن إسماعيل البخاري رحمه الله: نسبه ومولده، رحلاته العلمية، شيوخه وتلاميذه، قوة حفظه، مؤلفاته، ووفاته.',
+        content: `
+          <h3>1. اسمه ونسبه ومولده</h3>
+          <p>هو الإمام الحافظ أبو عبد الله محمد بن إسماعيل بن إبراهيم بن المغيرة بن بردزبه البخاري الجعفي ولاؤهم، ولد ببخارى في شوال سنة أربع وتسعين ومئة (194 هـ)، ونشأ يتيماً في حجر أمه التي كانت صالحة عابدة مجابة الدعوة، وقد ردّ الله عليها بصرها بدعائها وصبرها.</p>
+
+          <h3>2. رحلاته العلمية في طلب الحديث</h3>
+          <p>بدأ طلب العلم وهو صبي صغير، حتى قيل إنه أُلهم حفظ الحديث وهو في العاشرة من عمره. ثم رحل إلى أمهات البلاد الإسلامية لطلب العلم وسماع الحديث من أئمته وحفاظه؛ فرحل إلى الحجاز فمكث بمكة والمدينة، ورحل إلى العراق فدخل البصرة والكوفة وبغداد، ورحل إلى الشام ومصر وخراسان وغيرها من حواضر العلم.</p>
+
+          <h3>3. شيوخه وتلاميذه</h3>
+          <p>سمع الإمام البخاري من عدد كبير من العلماء والمحدثين يجاوز الألف شيخ، من أبرزهم: الإمام أحمد بن حنبل، ويحيى بن معين، وعلي بن المديني، وإسحاق بن راهويه، وقتيبة بن سعيد، وعبد الله بن مسلمة القعنبي.</p>
+          <p>وأخذ عنه العلم وروى عنه خلق كثير من كبار الأئمة والحفاظ، من أشهرهم: الإمام مسلم بن الحجاج صاحب الصحيح، والترمذي، والنسائي، وابن خزيمة، وإبراهيم بن معقل النسفي، ومحمد بن يوسف الفربري راوي الصحيح.</p>
+
+          <h3>4. قوة حفظه وورعه وإتقانه</h3>
+          <p>كان الإمام البخاري آية في الحفظ والذكاء والضبط، يقرأ الكتاب النظرة الواحدة فيحفظ ما فيه، وكان يحفظ مئة ألف حديث صحيح ومئتي ألف حديث غير صحيح. وقد اختبره علماء بغداد في مجلس حافل بأن قلبوا أسانيد مئة حديث، فردّ كل حديث إلى إسناده الصحيح وبيّن خطأ ما قُلب دون تلعثم ولا تردد.</p>
+          <p>وكان مع علمه الغزير شديد الورع والتقوى، يتحرى الحلال في مأكله ومشربه وكسبه، ولا يغتاب أحداً ولا يذكر مساوئ الناس، وكان كثير التهجد والقيام والعمل بالعلم.</p>
+
+          <h3>5. مؤلفاته وتصانيفه</h3>
+          <p>ترك الإمام البخاري رحمه الله تصانيف جليلة نافعة، في مقدمتها: «الجامع المسند الصحيح المختصر من أمور رسول الله صلى الله عليه وسلم وسننه وأيامه» المعروف بـ «صحيح البخاري»، الذي أمضى في جمعه وتنقيحه ست عشرة سنة، ولم يودع فيه حديثاً إلا بعد أن اغتسل وصلى ركعتين واستخار الله تعالى.</p>
+          <p>ومن كتبه أيضاً: «التاريخ الكبير»، و«الأدب المفرد»، و«رفع اليدين في الصلاة»، و«القراءة خلف الإمام»، و«خلق أفعال العباد»، و«التاريخ الأوسط»، و«التاريخ الصغير».</p>
+
+          <h3>6. محنته ووفاته رحمه الله</h3>
+          <p>ابتُلي رحمه الله في آخر حياته بمحنة وفتنة تعصب أثارها بعض الحساد، فخرج من بخارى متوجهاً إلى سمرقند، فنزل قرية «خرتنك» على فرسخين من سمرقند عند أقارب له، فأقام بها أياماً ثم مرض ودعا الله أن يقبضه إليه، فتوفي ليلة السبت ليلة عيد الفطر سنة ست وخمسين ومئتين (256 هـ) وهو ابن اثنتين وستين سنة إلا ثلاثة عشر يوماً، رحمه الله رحمة واسعة وجزاه عن الإسلام والمسلمين خير الجزاء.</p>
+        `
+      },
+      {
+        id: 'books-full-1',
+        category: 'books',
+        categoryLabel: 'مراجعات الكتب',
+        badgeClass: 'badge-books',
+        title: 'قراءة ومراجعة في كتاب: صيد الخاطر لابن الجوزي',
+        date: '16 ديسمبر 2026',
+        image: '',
+        excerpt: 'مراجعة وافية لكتاب «صيد الخاطر» للإمام ابن الجوزي، متناولة طبيعة الكتاب، أسلوبه الأدبي والتربوي، وأثره في تزكية النفس وتقويم الفكر.',
+        content: `
+          <p>يُعد كتاب «صيد الخاطر» للإمام أبي الفرج عبد الرحمن بن الجوزي رحمه الله واحداً من أبرز الكتب التي جمعت بين عمق التأمل النفسي، ودقة الملاحظة الاجتماعية، وجمال الصياغة الأدبية في التراث العربي والإسلامي.</p>
+          <h3>طبيعة الكتاب ومنهجه</h3>
+          <p>الكتاب في جوهره سجلّ حيّ لخواطر المؤلف وتأملاته التي كانت تلمع في ذهنه في أوقات متفرقة، فسارع إلى تقييدها خشية ضياعها. ولذلك يجد القارئ فيه تنوعاً كبيراً في الموضوعات بين إصلاح النفس، ومحاسبتها، والحديث عن العلم والقراءة، ونقد بعض الظواهر السلوكية.</p>
+          <h3>الأسلوب والأثر</h3>
+          <p>يمتاز ابن الجوزي بوضوح العبارة، وقوة التصوير، والقدرة على مخاطبة العقل والوجدان معاً؛ مما يجعل القارئ يجد نفسه أمام نصوص صادقة تلامس واقع الإنسان في كل زمان ومكان.</p>
+        `
+      },
+      {
+        id: 'studies-full-1',
+        category: 'studies',
+        categoryLabel: 'دراسات وفوائد',
+        badgeClass: 'badge-studies',
+        title: 'دراسة وفائدة: الفصاحة والبلاغة ومطابقة الكلام لمقتضى الحال',
+        date: '15 ديسمبر 2026',
+        image: '',
+        excerpt: 'دراسة وافية توضح الفروق الدقيقة بين الفصاحة والبلاغة في علوم البلاغة العربية، وأهمية مراعاة المقام في صياغة المعنى.',
+        content: `
+          <p>تُعد الفصاحة والبلاغة من أهم المباحث التأسيسية في علوم البلاغة العربية، وقد حرص علماء البلاغة على تحرير الحدود بينهما حتى لا يختلط وصف المفردة والكلام بمدى ملاءمته للمقام والسياق.</p>
+          <h3>مفهوم الفصاحة</h3>
+          <p>الفصاحة في اللغة الظهور والبيان، وفي الاصطلاح تُطلق على المفردة وعلى الكلام وعلى المتكلم؛ فالكلمة الفصيحة هي السالمة من تنافر الحروف، ومن غرابة الاستعمال غير المأنوس، ومن مخالفة القياس اللغوي والصرفي.</p>
+          <h3>مفهوم البلاغة</h3>
+          <p>أما البلاغة فهي وصول المعنى إلى القلب في أحسن صورة، وضابطها عند البلاغيين: مطابقة الكلام الفصيح لمقتضى الحال.</p>
+        `
+      },
+      {
+        id: 'quotes-full-1',
+        category: 'quotes',
+        categoryLabel: 'أقوال الأئمة',
+        badgeClass: 'badge-quotes',
+        title: 'درر ومنتخبات من أقوال الأئمة رحمهم الله',
+        date: '14 ديسمبر 2026',
+        image: '',
+        excerpt: 'مجموعة من الأقوال المأثورة والحكم التربوية والعلمية المروية عن أئمة السلف والعلماء رحمهم الله.',
+        content: `
+          <p><strong>قال الإمام الشافعي رحمه الله:</strong> «ما ناظرت أحداً إلا تمنيت أن يُظهر الله الحق على لسانه».</p>
+          <p><strong>وقال الإمام الشافعي رحمه الله:</strong> «ليس العلم ما حُفظ، إنما العلم ما نفع».</p>
+          <p><strong>وقال الإمام مالك رحمه الله:</strong> «لن يصلح آخر هذه الأمة إلا بما صلح به أولها».</p>
+          <p><strong>وقال الإمام أحمد بن حنبل رحمه الله:</strong> «الناس أحوج إلى العلم منهم إلى الطعام والشراب؛ لأن الطعام والشراب يُحتاج إليه في اليوم مرة أو مرتين، والعلم يُحتاج إليه في كل نفس».</p>
+        `
+      },
+      {
+        id: 'wahaj-al-dhad-2026',
+        category: 'musharakat',
+        categoryLabel: 'مشاركات',
+        badgeClass: 'badge-musharakat',
+        title: 'وهج الضاد: احتفال باليوم العالمي للغة العربية',
+        date: '17 - 18 ديسمبر 2026م',
+        image: 'imeges/mushaaka.jpeg',
+        excerpt: 'نظّمت الفرقة الثالثة من كلية الشريعة بمركز الثقافة السنية في كيرالا برنامج «وهج الضاد»، احتفاءً باليوم العالمي للغة العربية، يومي 17 و18 ديسمبر 2026م.',
+        content: `
+          <p>نظّمت الفرقة الثالثة من كلية الشريعة بمركز الثقافة السنية في كيرالا برنامج «وهج الضاد»، احتفاءً باليوم العالمي للغة العربية، يومي 17 و18 ديسمبر 2026م.</p>
+          <p>وأقيم البرنامج تحت إشراف فضيلة الأستاذ عبدالله الثقافي البلنوري ورئاسته، وكان لتوجيهه ورعايته الفضل الكبير في إقامته.</p>
+          <p>وقد أخذ المشاركين في رحلة علمية وأدبية ممتعة، تعرّفوا فيها على أعلام العربية وتراثها، وأسرارها البلاغية، وجمال النظم القرآني.</p>
+          <p>وأحمد الله تعالى أن منحني هذه الفرصة الذهبية للمشاركة فيه، فكانت تجربة نافعة لا تُنسى.</p>
+        `
+      }
+    ];
+
+    let currentSection = 'home';
+
+    // ===== NAVIGATION =====
+    function showSection(section) {
+      currentSection = section;
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.section === section);
+      });
+
+      if (section === 'contact') {
+        renderContact();
+      } else {
+        renderSection(section);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===== RENDER SECTION =====
+    function renderSection(section) {
+      const container = document.getElementById('mainContainer');
+      const sectionNames = {
+        home: 'الرئيسية',
+        maqalat: 'مقالات',
+        books: 'مراجعات الكتب',
+        seerah: 'تراجم / سير',
+        studies: 'دراسات وفوائد',
+        quotes: 'أقوال الأئمة',
+        musharakat: 'مشاركات'
+      };
+
+      const filtered = section === 'home' ? posts : posts.filter(p => p.category === section);
+      let html = '';
+
+      if (section === 'home' && posts.length > 0) {
+        const hero = posts[0];
+        const heroImg = hero.image
+          ? `<img src="${hero.image}" alt="${hero.title}" class="hero-img" onerror="this.style.display='none'">`
+          : '';
+        html += `
+          <div class="hero-card" onclick="openPost('${hero.id}')">
+            ${heroImg}
+            <div class="hero-body">
+              <span class="badge ${hero.badgeClass}">${hero.categoryLabel}</span>
+              <h2 style="font-size:1.5rem; font-weight:800; line-height:1.4;">${hero.title}</h2>
+              <p style="color:#555; font-size:0.95rem;">${hero.excerpt}</p>
+              <span class="post-date">📅 ${hero.date}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      html += `
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-dot"></span> ${sectionNames[section]}</h2>
+        </div>
+        <div class="posts-grid">
+          ${filtered.map(post => buildCardHTML(post)).join('')}
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function buildCardHTML(post) {
+      const imgHTML = post.image
+        ? `<img src="${post.image}" alt="${post.title}" class="post-card-img" onclick="openPost('${post.id}')" onerror="this.style.display='none'">`
+        : '';
+
+      return `
+        <article class="post-card">
+          ${imgHTML}
+          <div class="post-card-body">
+            <span class="badge ${post.badgeClass}">${post.categoryLabel}</span>
+            <h3 class="post-card-title" onclick="openPost('${post.id}')">${post.title}</h3>
+            <p class="post-card-excerpt">${post.excerpt}</p>
+            <div class="post-meta-footer">
+              <span class="post-date">📅 ${post.date}</span>
+              <div class="card-actions">
+                <button class="action-btn" onclick="copyPost('${post.id}')">نسخ</button>
+                <button class="action-btn" onclick="sharePost('${post.id}')">مشاركة</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // ===== OPEN FULL POST =====
+    function openPost(postId) {
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+
+      const imgHTML = post.image
+        ? `<img src="${post.image}" alt="${post.title}" class="reader-img" onerror="this.style.display='none'">`
+        : '';
+
+      // Comments ONLY for مقالات
+      const commentsHTML = post.category === 'maqalat' ? `
+        <section class="comments-section">
+          <h4>التعليقات</h4>
+          <form class="comment-form" onsubmit="addComment(event, '${post.id}')">
+            <input type="text" id="commentName" placeholder="اسمك" required />
+            <textarea id="commentText" rows="3" placeholder="اكتب تعليقك هنا..." required></textarea>
+            <button type="submit">إرسال التعليق</button>
+          </form>
+          <div id="commentsList">${renderCommentsList(post.id)}</div>
+        </section>
+      ` : '';
+
+      document.getElementById('mainContainer').innerHTML = `
+        <article class="reader-view">
+          <button class="back-btn" onclick="showSection('${currentSection}')">→ العودة</button>
+          <div>
+            <span class="badge ${post.badgeClass}">${post.categoryLabel}</span>
+          </div>
+          <h1 class="reader-title">${post.title}</h1>
+          <div class="post-date">📅 ${post.date}</div>
+          ${imgHTML}
+          <div class="reader-content">${post.content}</div>
+          <div class="reader-actions">
+            <button class="action-btn" onclick="copyPost('${post.id}')">نسخ المقال</button>
+            <button class="action-btn" onclick="sharePost('${post.id}')">مشاركة</button>
+          </div>
+          ${commentsHTML}
+        </article>
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===== GLOBAL SEARCH =====
+    function handleSearch() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      if (!query) {
+        if (currentSection === 'contact') renderContact();
+        else renderSection(currentSection);
+        return;
+      }
+
+      const matches = posts.filter(p =>
+        p.title.toLowerCase().includes(query) ||
+        p.excerpt.toLowerCase().includes(query) ||
+        p.categoryLabel.toLowerCase().includes(query)
+      );
+
+      const container = document.getElementById('mainContainer');
+      if (matches.length === 0) {
+        container.innerHTML = `
+          <div class="section-header">
+            <h2 class="section-title"><span class="section-dot"></span> نتائج البحث عن: "${query}"</h2>
+          </div>
+          <p style="text-align:center; padding:40px; color:#666;">لا توجد نتائج مطابقة لبحثك.</p>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-dot"></span> نتائج البحث (${matches.length})</h2>
+        </div>
+        <div class="posts-grid">
+          ${matches.map(p => buildCardHTML(p)).join('')}
+        </div>
+      `;
+    }
+
+    // ===== COPY & SHARE =====
+    function copyPost(postId) {
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+      const temp = document.createElement('div');
+      temp.innerHTML = post.content;
+      const plainText = `${post.title}\n\n${temp.innerText.trim()}\n\n— صلاح الدين الهندي`;
+      navigator.clipboard.writeText(plainText).then(() => {
+        showToast('تم نسخ النص بنجاح');
+      });
+    }
+
+    function sharePost(postId) {
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+      if (navigator.share) {
+        navigator.share({
+          title: post.title,
+          text: post.excerpt,
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        copyPost(postId);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // ===== LOCAL COMMENTS (مقالات ONLY) =====
+    function getComments(postId) {
+      try {
+        return JSON.parse(localStorage.getItem('comments_' + postId)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function renderCommentsList(postId) {
+      const list = getComments(postId);
+      if (list.length === 0) {
+        return '<p style="color:#777; font-size:0.88rem;">لا توجد تعليقات بعد. كن أول من يعلق!</p>';
+      }
+      return list.map(c => `
+        <div class="comment-item">
+          <div>
+            <span class="comment-author">${c.name}</span>
+            <span class="comment-date">${c.date}</span>
+          </div>
+          <p style="margin-top:4px; font-size:0.92rem;">${c.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function addComment(e, postId) {
+      e.preventDefault();
+      const name = document.getElementById('commentName').value.trim();
+      const text = document.getElementById('commentText').value.trim();
+      if (!name || !text) return;
+
+      const list = getComments(postId);
+      list.unshift({
+        name,
+        text,
+        date: new Date().toLocaleDateString('ar-EG')
+      });
+      localStorage.setItem('comments_' + postId, JSON.stringify(list));
+
+      document.getElementById('commentsList').innerHTML = renderCommentsList(postId);
+      e.target.reset();
+      showToast('تم إضافة تعليقك بنجاح');
+    }
+
+    // ===== CONTACT PAGE (تواصل معي) =====
+    function renderContact() {
+      document.getElementById('mainContainer').innerHTML = `
+        <section class="contact-card">
+          <h2 style="font-size:1.5rem; font-weight:800; margin-bottom:8px;">تواصل معي</h2>
+          <p style="color:#555; font-size:0.95rem;">
+            يمكنك التواصل معي مباشرة أو متابعتي عبر المنصات التالية:
+          </p>
+          <div class="contact-links">
+            <a class="social-btn btn-whatsapp" href="https://wa.me/919778018326" target="_blank" rel="noopener">
+              WhatsApp
+            </a>
+            <a class="social-btn btn-instagram" href="https://www.instagram.com/its_swalaah?hvrq=a3Y1c2NnZ2ZwcHJ5&utm_source=qr" target="_blank" rel="noopener">
+              Instagram
+            </a>
+          </div>
+        </section>
+      `;
+    }
+
+    // ===== INITIAL LOAD =====
+    showSection('home');
+  </script>
+</body>
+</html>
